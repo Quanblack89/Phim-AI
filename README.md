@@ -1,0 +1,15 @@
+# Phim AI
+
+Trang web một trang về phim trí tuệ nhân tạo (AI), viết bằng HTML và CSS thuần, không cần cài đặt.
+
+## Nội dung
+- Vì sao phim AI hấp dẫn
+- Dòng thời gian phim AI từ 1968 đến nay
+- 12 phim AI nên xem
+- 4 chủ đề lớn: AI làm công cụ, AI có ý thức, AI vượt kiểm soát, sống chung
+- AI trong làm phim
+- 3 kịch bản phim ngắn tự sáng tác: *Người giữ đèn*, *Giọng của mẹ*, *Ca đêm cuối cùng*
+- Lộ trình xem gợi ý
+
+## Cách xem
+Mở file `index.html` bằng trình duyệt, hoặc xem bản trực tuyến qua GitHub Pages.

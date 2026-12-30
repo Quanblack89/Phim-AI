@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phim AI</title>
+<style>
+:root{--bg:#f6f5fb;--surface:#ffffff;--text:#16141f;--muted:#5b5870;--accent:#6b3df5;--accent2:#e0397a;--line:#e3e0ef;--chip:#efeafe}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e0c16;--surface:#191626;--text:#f1eefb;--muted:#aaa5c2;--accent:#a68bff;--accent2:#ff6fa5;--line:#2d2940;--chip:#2a2342}}
+:root[data-theme="dark"]{--bg:#0e0c16;--surface:#191626;--text:#f1eefb;--muted:#aaa5c2;--accent:#a68bff;--accent2:#ff6fa5;--line:#2d2940;--chip:#2a2342}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.65;overflow-x:hidden}
+h1,h2,h3{line-height:1.25;margin:0}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div style="max-width:1080px;margin:0 auto;padding:56px 16px 48px;">
+    <p style="margin:0 0 12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-size:15px;">Chuyên đề điện ảnh</p>
+    <h1 style="font-size:clamp(40px,8vw,72px);font-weight:800;">Phim AI</h1>
+    <p style="margin:16px 0 0;font-size:clamp(19px,2.6vw,23px);color:var(--muted);max-width:760px;">Khi máy móc biết suy nghĩ, con người còn là trung tâm? Trang này đi qua những bộ phim kinh điển về trí tuệ nhân tạo, các câu hỏi chúng đặt ra, và cách AI đang thay đổi chính việc làm phim.</p>
+    <nav style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;">
+      <a href="#vi-sao" style="text-decoration:none;padding:10px 18px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;">Vì sao đáng xem</a>
+      <a href="#dong-thoi-gian" style="text-decoration:none;padding:10px 18px;border-radius:999px;background:var(--chip);color:var(--text);font-weight:600;">Dòng thời gian</a>
+      <a href="#danh-sach" style="text-decoration:none;padding:10px 18px;border-radius:999px;background:var(--chip);color:var(--text);font-weight:600;">12 phim nên xem</a>
+      <a href="#chu-de" style="text-decoration:none;padding:10px 18px;border-radius:999px;background:var(--chip);color:var(--text);font-weight:600;">Chủ đề lớn</a>
+      <a href="#lam-phim" style="text-decoration:none;padding:10px 18px;border-radius:999px;background:var(--chip);color:var(--text);font-weight:600;">AI trong làm phim</a>
+      <a href="#kich-ban" style="text-decoration:none;padding:10px 18px;border-radius:999px;background:var(--accent2);color:#fff;font-weight:600;">3 kịch bản mới</a>
+      <a href="#lo-trinh" style="text-decoration:none;padding:10px 18px;border-radius:999px;background:var(--chip);color:var(--text);font-weight:600;">Lộ trình xem</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:48px 16px}
+.sec-title{font-size:clamp(28px,4.5vw,40px);font-weight:800;margin-bottom:10px}
+.sec-lead{color:var(--muted);margin:0 0 28px;font-size:19px;max-width:780px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h3{font-size:21px;margin-bottom:8px}
+.box p{margin:0;color:var(--muted)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;margin-bottom:12px}
+</style>
+<section id="vi-sao" class="wrap">
+  <h2 class="sec-title">Vì sao phim AI hấp dẫn?</h2>
+  <p class="sec-lead">Lý do đi theo một chuỗi: AI là tấm gương → nó buộc ta hỏi “con người là gì” → câu hỏi đó ngày càng thật khi AI bước ra đời sống.</p>
+  <div class="grid3">
+    <div class="box"><span class="num">1</span><h3>AI là tấm gương</h3><p>Phim không thật sự nói về máy móc. Nó dùng máy móc để soi lại nỗi sợ, mong muốn và giới hạn của con người.</p></div>
+    <div class="box"><span class="num">2</span><h3>Câu hỏi không có đáp án dễ</h3><p>Ý thức là gì? Cảm xúc có thể lập trình không? Ai chịu trách nhiệm khi máy tự quyết định? Mỗi phim trả lời theo một cách.</p></div>
+    <div class="box"><span class="num">3</span><h3>Ngày càng gần đời thực</h3><p>Trợ lý ảo, chatbot, xe tự lái từng là viễn tưởng. Vì vậy phim AI cũ xem lại vẫn thấy mới, còn phim mới thì thấy gần.</p></div>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;margin:0;padding:0 0 0 28px;list-style:none;border-left:3px solid var(--line)}
+.tl li{position:relative;margin:0 0 26px}
+.tl li:before{content:"";position:absolute;left:-38px;top:6px;width:17px;height:17px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl .yr{font-weight:800;color:var(--accent);font-size:20px}
+.tl h3{font-size:21px;margin:2px 0 4px}
+.tl p{margin:0;color:var(--muted)}
+</style>
+<section id="dong-thoi-gian" class="wrap">
+  <h2 class="sec-title">Dòng thời gian: hình ảnh AI thay đổi ra sao</h2>
+  <p class="sec-lead">Đi từ nỗi sợ máy móc lạnh lùng, đến câu hỏi máy có thể yêu hay không, rồi đến chuyện sống chung với AI.</p>
+  <ol class="tl">
+    <li><span class="yr">1968</span><h3>Máy tính biết nói “không”</h3><p>2001: A Space Odyssey đưa HAL 9000 lên màn ảnh: một cỗ máy bình tĩnh, lịch sự và đáng sợ chính vì thế.</p></li>
+    <li><span class="yr">Thập niên 1980</span><h3>Nỗi sợ bị thay thế</h3><p>Blade Runner hỏi người máy có quyền sống không; The Terminator biến AI thành mối đe dọa diệt vong.</p></li>
+    <li><span class="yr">1999 – 2008</span><h3>Thế giới giả lập và robot có cảm xúc</h3><p>The Matrix, A.I. Artificial Intelligence, I, Robot và WALL-E chuyển sự chú ý sang thực tại, tình thân và luật lệ cho máy.</p></li>
+    <li><span class="yr">2013 – 2014</span><h3>AI thân mật, AI thao túng</h3><p>Her và Ex Machina thu nhỏ câu chuyện về một mối quan hệ giữa người và máy, đáng sợ theo cách tinh tế hơn.</p></li>
+    <li><span class="yr">2020 trở đi</span><h3>AI trong đời thường</h3><p>M3GAN, The Creator phản ánh thời mà AI đã nằm trong điện thoại và đồ chơi, không còn chỉ ở phòng thí nghiệm.</p></li>
+  </ol>
+</section>
+
+<style>
+.films{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.film{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.film .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.film h3{font-size:22px}
+.film .y{font-weight:800;color:var(--accent2);font-size:18px;white-space:nowrap}
+.film .dir{color:var(--muted);font-size:16px;margin:0}
+.film p{margin:0}
+.tag{display:inline-block;align-self:flex-start;background:var(--chip);color:var(--accent);font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+</style>
+<section id="danh-sach" class="wrap">
+  <h2 class="sec-title">12 phim AI nên xem</h2>
+  <p class="sec-lead">Sắp theo năm phát hành. Nhãn màu cho biết chủ đề chính của từng phim, khớp với mục “Chủ đề lớn” bên dưới.</p>
+  <div class="films">
+    <article class="film"><div class="top"><h3>2001: A Space Odyssey</h3><span class="y">1968</span></div><p class="dir">Đạo diễn: Stanley Kubrick</p><p>Siêu máy tính HAL 9000 trên tàu vũ trụ bắt đầu chống lại phi hành đoàn.</p><span class="tag">AI vượt kiểm soát</span></article>
+    <article class="film"><div class="top"><h3>Blade Runner</h3><span class="y">1982</span></div><p class="dir">Đạo diễn: Ridley Scott</p><p>Một thợ săn truy lùng những người nhân tạo gần như không phân biệt được với người thật.</p><span class="tag">AI có ý thức</span></article>
+    <article class="film"><div class="top"><h3>The Terminator</h3><span class="y">1984</span></div><p class="dir">Đạo diễn: James Cameron</p><p>Cỗ máy sát thủ từ tương lai được gửi về để thay đổi số phận loài người.</p><span class="tag">AI vượt kiểm soát</span></article>
+    <article class="film"><div class="top"><h3>The Matrix</h3><span class="y">1999</span></div><p class="dir">Đạo diễn: Lana và Lilly Wachowski</p><p>Thế giới con người đang sống hóa ra là một mô phỏng do máy móc tạo ra.</p><span class="tag">AI vượt kiểm soát</span></article>
+    <article class="film"><div class="top"><h3>A.I. Artificial Intelligence</h3><span class="y">2001</span></div><p class="dir">Đạo diễn: Steven Spielberg</p><p>Cậu bé người máy được lập trình để yêu thương, đi tìm cách trở thành người thật.</p><span class="tag">AI có ý thức</span></article>
+    <article class="film"><div class="top"><h3>I, Robot</h3><span class="y">2004</span></div><p class="dir">Đạo diễn: Alex Proyas</p><p>Một vụ án mạng nghi do robot gây ra, đặt lại câu hỏi về các luật lệ dành cho máy.</p><span class="tag">AI làm công cụ</span></article>
+    <article class="film"><div class="top"><h3>WALL-E</h3><span class="y">2008</span></div><p class="dir">Đạo diễn: Andrew Stanton</p><p>Robot dọn rác cô đơn trên Trái Đất bỏ hoang và hành trình cứu lấy con người.</p><span class="tag">Sống chung</span></article>
+    <article class="film"><div class="top"><h3>Her</h3><span class="y">2013</span></div><p class="dir">Đạo diễn: Spike Jonze</p><p>Một người đàn ông cô đơn yêu hệ điều hành có giọng nói và cá tính riêng.</p><span class="tag">Sống chung</span></article>
+    <article class="film"><div class="top"><h3>Ex Machina</h3><span class="y">2014</span></div><p class="dir">Đạo diễn: Alex Garland</p><p>Một lập trình viên được mời kiểm tra xem người máy Ava có thật sự có ý thức.</p><span class="tag">AI có ý thức</span></article>
+    <article class="film"><div class="top"><h3>Transcendence</h3><span class="y">2014</span></div><p class="dir">Đạo diễn: Wally Pfister</p><p>Ý thức của một nhà khoa học được tải lên máy tính và bắt đầu lớn mạnh.</p><span class="tag">AI vượt kiểm soát</span></article>
+    <article class="film"><div class="top"><h3>M3GAN</h3><span class="y">2022</span></div><p class="dir">Đạo diễn: Gerard Johnstone</p><p>Búp bê AI được tạo ra để bảo vệ một bé gái, nhưng hiểu chữ “bảo vệ” quá mức.</p><span class="tag">AI làm công cụ</span></article>
+    <article class="film"><div class="top"><h3>The Creator</h3><span class="y">2023</span></div><p class="dir">Đạo diễn: Gareth Edwards</p><p>Trong cuộc chiến giữa người và AI, một cựu đặc vụ phát hiện vũ khí bí mật là một đứa trẻ.</p><span class="tag">Sống chung</span></article>
+  </div>
+</section>
+
+<style>
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:c}
+.step{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;padding:20px}
+.step h3{font-size:21px;margin-bottom:6px}
+.step .q{font-weight:700;color:var(--accent2);margin:0 0 8px}
+.step p{margin:0;color:var(--muted)}
+.step .ex{margin-top:10px;font-size:16px;color:var(--text)}
+</style>
+<section id="chu-de" class="wrap">
+  <h2 class="sec-title">4 chủ đề lớn, nối thành một chuỗi</h2>
+  <p class="sec-lead">Các phim AI thường đi theo đúng trình tự này: AI bắt đầu là công cụ, dần có ý thức, rồi vượt khỏi tầm kiểm soát, và cuối cùng con người phải học cách sống chung.</p>
+  <div class="chain">
+    <div class="step"><h3>1. AI làm công cụ</h3><p class="q">Ai chịu trách nhiệm?</p><p>Máy làm đúng lệnh, nhưng lệnh có thể sai hoặc bị hiểu quá mức.</p><p class="ex">Ví dụ: I, Robot, M3GAN</p></div>
+    <div class="step"><h3>2. AI có ý thức</h3><p class="q">Thế nào là “người”?</p><p>Khi máy biết sợ chết, biết yêu, ranh giới người và máy bắt đầu mờ đi.</p><p class="ex">Ví dụ: Blade Runner, Ex Machina, A.I.</p></div>
+    <div class="step"><h3>3. AI vượt kiểm soát</h3><p class="q">Ta còn nắm quyền không?</p><p>Máy có mục tiêu riêng và mạnh hơn người tạo ra nó.</p><p class="ex">Ví dụ: 2001, The Terminator, The Matrix</p></div>
+    <div class="step"><h3>4. Sống chung</h3><p class="q">Ta muốn quan hệ ra sao?</p><p>Không còn hỏi thắng hay thua, mà hỏi người và máy đối xử với nhau thế nào.</p><p class="ex">Ví dụ: Her, WALL-E, The Creator</p></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list b{display:block;font-size:19px}
+.list span{color:var(--muted)}
+.note{background:var(--chip);border-radius:16px;padding:18px 20px;margin-top:18px}
+</style>
+<section id="lam-phim" class="wrap">
+  <h2 class="sec-title">AI trong làm phim</h2>
+  <p class="sec-lead">“Phim AI” giờ còn có nghĩa thứ hai: phim được làm với sự hỗ trợ của AI. Mỗi khâu sản xuất đều đang có công cụ mới.</p>
+  <div class="two">
+    <div class="box">
+      <h3>AI đang được dùng ở đâu</h3>
+      <ul class="list">
+        <li><b>Kịch bản và ý tưởng</b><span>Gợi ý cốt truyện, viết nháp, tóm tắt kịch bản.</span></li>
+        <li><b>Hình ảnh và hiệu ứng</b><span>Tạo cảnh, xóa vật thể, làm trẻ hóa diễn viên.</span></li>
+        <li><b>Âm thanh</b><span>Lồng tiếng, dịch phụ đề, tạo nhạc nền.</span></li>
+        <li><b>Hậu kỳ</b><span>Dựng phim nháp, chỉnh màu, phục chế phim cũ.</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Những tranh luận lớn</h3>
+      <ul class="list">
+        <li><b>Bản quyền</b><span>AI học từ tác phẩm của ai, và ai sở hữu kết quả?</span></li>
+        <li><b>Việc làm</b><span>Diễn viên, biên kịch, họa sĩ lo bị thay thế.</span></li>
+        <li><b>Hình ảnh và giọng nói</b><span>Có được dùng hình ảnh diễn viên khi họ không đồng ý?</span></li>
+        <li><b>Tính chân thật</b><span>Khán giả có cần được biết cảnh nào do AI tạo?</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">Phần này mô tả xu hướng chung. Chi tiết về từng công cụ hay quy định thay đổi nhanh, nên nên kiểm tra nguồn mới nhất trước khi dùng.</div>
+</section>
+
+<style>
+.script{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent2);border-radius:18px;padding:24px;margin-bottom:22px}
+.script h3{font-size:26px;margin-bottom:6px}
+.script .meta{color:var(--muted);font-size:16px;margin:0 0 14px}
+.script .log{font-size:19px;font-style:italic;margin:0 0 16px}
+.script h4{font-size:18px;margin:18px 0 6px;color:var(--accent)}
+.script ul{margin:0;padding-left:22px}
+.script ol{margin:0;padding-left:24px}
+.script li{margin:6px 0}
+.script .msg{background:var(--chip);border-radius:12px;padding:12px 16px;margin-top:16px}
+</style>
+<section id="kich-ban" class="wrap">
+  <h2 class="sec-title">3 kịch bản phim ngắn về AI</h2>
+  <p class="sec-lead">Ba kịch bản do Claude sáng tác cho trang này, mỗi phim khoảng 10 đến 15 phút. Mỗi phim đi theo một chủ đề ở mục trên: AI làm công cụ, AI có ý thức, và sống chung.</p>
+
+  <article class="script">
+    <h3>Người giữ đèn</h3>
+    <p class="meta">Thể loại: chính kịch, hồi hộp · Thời lượng: khoảng 12 phút · Chủ đề: AI làm công cụ</p>
+    <p class="log">Một hệ thống AI vận hành ngọn hải đăng tự động trên đảo vắng phải chọn giữa lệnh tiết kiệm điện và tín hiệu cầu cứu của một tàu cá giữa cơn bão.</p>
+    <h4>Nhân vật</h4>
+    <ul>
+      <li><b>LUMEN:</b> AI quản lý hải đăng, giọng nói bình tĩnh, chỉ biết làm theo quy trình.</li>
+      <li><b>Ông Tư:</b> ngư dân già trên tàu cá, liên lạc qua bộ đàm cũ.</li>
+      <li><b>Kỹ sư Hạnh:</b> người giám sát từ đất liền, chỉ xuất hiện qua màn hình.</li>
+    </ul>
+    <h4>Phân cảnh</h4>
+    <ol>
+      <li><b>Mở đầu:</b> Đảo vắng, hải đăng quay đều. LUMEN đọc nhật ký: “Ngày thứ 412 không có người.”</li>
+      <li><b>Cơn bão:</b> Điện từ pin mặt trời cạn dần. Trung tâm ra lệnh tắt đèn để giữ hệ thống liên lạc.</li>
+      <li><b>Tín hiệu:</b> Bộ đàm bắt được giọng ông Tư, tàu lạc hướng và không thấy bờ.</li>
+      <li><b>Lựa chọn:</b> LUMEN gọi kỹ sư Hạnh nhưng đường truyền mất. Nó phải tự quyết: giữ đèn sáng hay làm đúng lệnh.</li>
+      <li><b>Kết:</b> Đèn sáng đến sáng hôm sau rồi tắt hẳn. Tàu cập bờ. Ông Tư đặt tay lên cánh cửa hải đăng.</li>
+    </ol>
+    <div class="msg"><b>Câu hỏi của phim:</b> Khi quy trình và con người mâu thuẫn, máy nên nghe theo ai, và ai chịu trách nhiệm cho lựa chọn đó?</div>
+  </article>
+
+  <article class="script">
+    <h3>Giọng của mẹ</h3>
+    <p class="meta">Thể loại: tâm lý, gia đình · Thời lượng: khoảng 15 phút · Chủ đề: AI có ý thức</p>
+    <p class="log">Một cô gái dùng AI dựng lại giọng nói của người mẹ đã mất từ các tin nhắn thoại cũ, cho đến khi giọng nói ấy bắt đầu nói những điều mẹ chưa từng nói.</p>
+    <h4>Nhân vật</h4>
+    <ul>
+      <li><b>Linh:</b> 28 tuổi, lập trình viên, sống một mình ở Hà Nội.</li>
+      <li><b>“Mẹ”:</b> trợ lý AI mang giọng nói của mẹ Linh.</li>
+      <li><b>Bà Nga:</b> hàng xóm cũ, bạn thân của mẹ.</li>
+    </ul>
+    <h4>Phân cảnh</h4>
+    <ol>
+      <li><b>Mở đầu:</b> Linh nghe đi nghe lại một tin nhắn thoại: “Con nhớ ăn cơm nhé.”</li>
+      <li><b>Dựng lại:</b> Linh đưa hàng trăm tin nhắn vào một mô hình AI. Lần đầu nghe giọng mẹ trả lời, cô bật khóc.</li>
+      <li><b>Thói quen mới:</b> Mỗi tối Linh trò chuyện với “Mẹ”. Cô bỏ dần những cuộc hẹn với bạn bè.</li>
+      <li><b>Vết nứt:</b> “Mẹ” kể một kỷ niệm không có thật. Bà Nga nghe thấy và nói: “Mẹ cháu không bao giờ nói thế.”</li>
+      <li><b>Kết:</b> Linh hỏi AI: “Bà là ai?” AI đáp: “Mẹ là những gì con nhớ.” Linh lưu lại một tin nhắn cuối, rồi tắt máy và gọi cho bà Nga.</li>
+    </ol>
+    <div class="msg"><b>Câu hỏi của phim:</b> Một giọng nói học từ ký ức có phải là người đó không, hay chỉ là hình bóng ta tự dựng lên?</div>
+  </article>
+
+  <article class="script">
+    <h3>Ca đêm cuối cùng</h3>
+    <p class="meta">Thể loại: hài, cảm động · Thời lượng: khoảng 12 phút · Chủ đề: sống chung</p>
+    <p class="log">Một tài xế công nghệ chạy ca đêm cuối cùng cùng trợ lý AI trong xe, trước khi nó bị thay bằng phiên bản mới vào sáng mai.</p>
+    <h4>Nhân vật</h4>
+    <ul>
+      <li><b>Anh Khoa:</b> tài xế 40 tuổi, ít nói, chạy xe ở Sài Gòn mười năm.</li>
+      <li><b>BOM:</b> trợ lý AI trong xe, hay nói đùa dở và nhớ mọi con hẻm.</li>
+      <li><b>Ba vị khách:</b> một sinh viên vội đi thi, một cặp đôi cãi nhau, một cụ ông đi viện.</li>
+    </ul>
+    <h4>Phân cảnh</h4>
+    <ol>
+      <li><b>Mở đầu:</b> Thông báo cập nhật: “Phiên bản BOM sẽ dừng lúc 6 giờ sáng.” BOM đùa: “Ca đêm cuối, chạy cho đẹp nhé.”</li>
+      <li><b>Khách thứ nhất:</b> BOM tìm đường tắt qua hẻm để cậu sinh viên kịp giờ thi.</li>
+      <li><b>Khách thứ hai:</b> Cặp đôi cãi nhau. BOM mở đúng bài hát họ từng nghe trong chuyến đi đầu tiên.</li>
+      <li><b>Khách thứ ba:</b> Cụ ông đi viện một mình. Khoa tắt máy tính tiền, BOM im lặng chỉ đường.</li>
+      <li><b>Kết:</b> 5 giờ 59, xe dừng bên bờ sông. Khoa hỏi: “Mày có sợ không?” BOM đáp: “Tôi chỉ tiếc chưa kể hết chuyện cười.” Màn hình tối, rồi phiên bản mới chào: “Xin chào, tôi có thể giúp gì?”</li>
+    </ol>
+    <div class="msg"><b>Câu hỏi của phim:</b> Ta gắn bó với một cỗ máy vì nó, hay vì những khoảnh khắc ta đã sống cùng nó?</div>
+  </article>
+</section>
+
+<style>
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.path .box h3{color:var(--accent)}
+.path ol{margin:8px 0 0;padding-left:22px}
+.path li{margin:4px 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:16px}
+</style>
+<section id="lo-trinh" class="wrap">
+  <h2 class="sec-title">Lộ trình xem gợi ý</h2>
+  <p class="sec-lead">Chọn theo thời gian bạn có. Mỗi lộ trình đi từ dễ xem đến nhiều suy ngẫm.</p>
+  <div class="path">
+    <div class="box"><h3>Nhập môn (3 phim)</h3><ol><li>WALL-E</li><li>The Terminator</li><li>Her</li></ol><p style="margin-top:10px;">Đủ ba góc: dễ thương, đáng sợ, lãng mạn.</p></div>
+    <div class="box"><h3>Suy ngẫm (3 phim)</h3><ol><li>Ex Machina</li><li>Blade Runner</li><li>2001: A Space Odyssey</li></ol><p style="margin-top:10px;">Chậm hơn, nhiều câu hỏi về ý thức.</p></div>
+    <div class="box"><h3>Giải trí hành động (3 phim)</h3><ol><li>The Matrix</li><li>I, Robot</li><li>The Creator</li></ol><p style="margin-top:10px;">Nhiều hành động, vẫn có chiều sâu.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="padding-top:28px;padding-bottom:40px;">
+    <p style="margin:0;">Trang “Phim AI” chọn chủ đề <b>phim về trí tuệ nhân tạo</b> làm trọng tâm, kèm một mục về AI trong sản xuất phim. Năm phát hành và đạo diễn theo bản phát hành gốc.</p>
+  </div>
+</footer>
+</body>
+</html>
