@@ -9,7 +9,15 @@ Trang web một trang về phim trí tuệ nhân tạo (AI), viết bằng HTML 
 - 4 chủ đề lớn: AI làm công cụ, AI có ý thức, AI vượt kiểm soát, sống chung
 - AI trong làm phim
 - 3 kịch bản phim ngắn tự sáng tác: *Người giữ đèn*, *Giọng của mẹ*, *Ca đêm cuối cùng*
+- 3 phim hoạt hình ngắn dựng từ 3 kịch bản (thư mục `videos/`)
 - Lộ trình xem gợi ý
 
 ## Cách xem
 Mở file `index.html` bằng trình duyệt, hoặc xem bản trực tuyến qua GitHub Pages.
+
+## Dựng lại video
+Video được vẽ bằng Python (Pillow) và ghép bằng ffmpeg:
+
+```
+python3 tools/films.py videos 1 2 3
+```
