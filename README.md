@@ -13,6 +13,7 @@ Trang web một trang về phim trí tuệ nhân tạo (AI), viết bằng HTML 
 - 4 phim hoạt hình cho trẻ 4 đến 15 tuổi về Robot Bin: an toàn trên mạng, AI có thể sai, nghỉ màn hình, lời nói tử tế
 - 3 phim hoạt hình hài về Robot Bin: Bin nấu ăn, Bin học nhảy, Bin chơi trốn tìm
 - 3 phim về ý nghĩa cuộc sống: Hạt mầm, Chiếc đồng hồ của ông, Ngọn nến
+- 6 phim bài học mỗi ngày: Bin nhặt rác, Giọt nước và bóng đèn, Qua đường an toàn, Đôi tay sạch, Bin du hành vũ trụ, Lời cảm ơn
 - Lộ trình xem gợi ý
 
 ## Cách xem
@@ -50,4 +51,10 @@ Phim về ý nghĩa cuộc sống:
 
 ```
 cd tools && python3 life.py ../videos 1 2 3
+```
+
+Bài học mỗi ngày:
+
+```
+cd tools && python3 topics.py ../videos 1 2 3 4 5 6
 ```
