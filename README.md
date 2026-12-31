@@ -84,3 +84,7 @@ cd tools && python3 sky.py ../videos 1 2 3 4 5 6 7 8
 ## Hướng dẫn lắp ghép gạch xếp hình (6 phim)
 Cách chơi an toàn, lắp ô tô, tàu hỏa, tàu thủy, máy bay và tên lửa từng bước. Mô hình tự thiết kế với gạch xếp hình loại thường, không phải hướng dẫn chính thức của hãng nào.
 Dựng lại: `python3 tools/bricks.py videos intro car train ship plane rocket`
+
+## Phim hài về các bạn động vật (6 phim)
+Mèo Mướp, Chó Lu, Khỉ Tít, Voi Bông, Cánh cụt Pin, Ếch Ộp: nhân vật tự sáng tạo, có lồng tiếng.
+Dựng lại: `python3 tools/animals.py videos 1 2 3 4 5 6`
