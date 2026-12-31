@@ -14,6 +14,7 @@ Trang web một trang về phim trí tuệ nhân tạo (AI), viết bằng HTML 
 - 3 phim hoạt hình hài về Robot Bin: Bin nấu ăn, Bin học nhảy, Bin chơi trốn tìm
 - 3 phim về ý nghĩa cuộc sống: Hạt mầm, Chiếc đồng hồ của ông, Ngọn nến
 - 6 phim bài học mỗi ngày: Bin nhặt rác, Giọt nước và bóng đèn, Qua đường an toàn, Đôi tay sạch, Bin du hành vũ trụ, Lời cảm ơn
+- 6 phim về xe đồ chơi: xe cứu hỏa, máy xúc, xe buýt, tàu hỏa, xe cứu thương, máy bay
 - Lộ trình xem gợi ý
 
 ## Cách xem
@@ -57,4 +58,10 @@ Bài học mỗi ngày:
 
 ```
 cd tools && python3 topics.py ../videos 1 2 3 4 5 6
+```
+
+Phim xe đồ chơi:
+
+```
+cd tools && python3 toys.py ../videos 1 2 3 4 5 6
 ```
