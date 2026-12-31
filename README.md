@@ -16,6 +16,8 @@ Trang web một trang về phim trí tuệ nhân tạo (AI), viết bằng HTML 
 - 6 phim bài học mỗi ngày: Bin nhặt rác, Giọt nước và bóng đèn, Qua đường an toàn, Đôi tay sạch, Bin du hành vũ trụ, Lời cảm ơn
 - 6 phim về xe đồ chơi: xe cứu hỏa, máy xúc, xe buýt, tàu hỏa, xe cứu thương, máy bay
 - 6 phim xe công trường: xe ben, xe lu, cần cẩu, xe trộn bê tông, xe ủi, cả đội cùng xây nhà
+- 3 phim cần cẩu: cần trục tháp, xe cẩu thùng, cần cẩu bánh lốp
+- 5 phim máy bay, tên lửa, xe tự hành: trực thăng, tên lửa lên Mặt Trăng, thủy phi cơ, xe tự lái, robot giao hàng
 - Lộ trình xem gợi ý
 
 ## Cách xem
@@ -71,4 +73,10 @@ Phim xe công trường:
 
 ```
 cd tools && python3 construct.py ../videos 1 2 3 4 5 6
+```
+
+Cần cẩu, máy bay, tên lửa, xe tự hành:
+
+```
+cd tools && python3 sky.py ../videos 1 2 3 4 5 6 7 8
 ```
