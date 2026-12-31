@@ -121,7 +121,7 @@ if SET in ("garden", "night"):
         for dx, dy, dz, r in ((0, 0, 0.35, 0.55), (-0.45, 0.1, 0.3, 0.42), (0.45, 0.05, 0.3, 0.45), (0, 0.2, 0.7, 0.4)): sph((bx + dx, by + dy, dz), r, bm)
 elif SET == "beach":
     SKY = (0.4, 0.75, 1.0)
-    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, -10, 0)); fin(bpy.context.object, groundmat("sand", (0.78, 0.6, 0.36), (0.9, 0.74, 0.5), 10), smooth=False)
+    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, -10, 0)); fin(bpy.context.object, groundmat("sand", (0.68, 0.5, 0.28), (0.82, 0.64, 0.4), 10), smooth=False)
     bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 130, 0.02)); SEA = fin(bpy.context.object, mat("sea", (0.05, 0.4, 0.75), 0.15), smooth=False)
     foam = mat("foam", (1, 1, 1), 0.3)
     WAVES = [cube((0, 30.2 + k * 0.01, 0.03), (40, 0.2, 0.02), foam) for k in range(1)]
@@ -191,7 +191,7 @@ for k in range(3): FX["zz"].append(sph(HIDE, 0.07, mat("zz%d" % k, (0.6, 0.6, 1)
 H = character(PLAN["H"], "hero"); F = character(PLAN["F"], "friend")
 
 # ---------------- light / world / render ----------------
-bpy.ops.object.light_add(type='SUN', location=(4, -4, 8)); SUN = bpy.context.object; SUN.data.energy = 0.25 if night else (1.5 if SET in ('beach', 'snow') else 2.3); SUN.rotation_euler = (0.75, 0.25, 0.7); SUN.data.angle = 0.2
+bpy.ops.object.light_add(type='SUN', location=(4, -4, 8)); SUN = bpy.context.object; SUN.data.energy = 0.25 if night else (1.15 if SET == 'beach' else (1.5 if SET == 'snow' else 2.3)); SUN.rotation_euler = (0.75, 0.25, 0.7); SUN.data.angle = 0.2
 if night: SUN.data.color = (0.6, 0.7, 1.0)
 bpy.ops.object.light_add(type='AREA', location=(-3, -5, 4)); FILL = bpy.context.object; FILL.data.energy = 60 if night else (70 if SET in ('beach', 'snow') else 120); FILL.data.size = 6; FILL.rotation_euler = (1.0, 0, -0.5)
 if night: FILL.data.color = (0.7, 0.75, 1.0)
@@ -203,7 +203,7 @@ sc.render.engine = 'BLENDER_EEVEE'; ee = sc.eevee
 ee.taa_render_samples = PLAN.get("samples", 12); ee.use_gtao = True; ee.gtao_distance = 0.6; ee.use_bloom = True; ee.bloom_intensity = 0.05 if not night else 0.12; ee.use_soft_shadows = True; ee.shadow_cascade_size = '1024'
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.1
 sc.render.resolution_x, sc.render.resolution_y = PLAN["w"], PLAN["h"]
-sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92; sc.render.filepath = OUT + "/f_"
+sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92; sc.render.filepath = OUT + "/f_"; sc.render.use_overwrite = False
 
 # ---------------- animation ----------------
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
