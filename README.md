@@ -10,6 +10,7 @@ Trang web một trang về phim trí tuệ nhân tạo (AI), viết bằng HTML 
 - AI trong làm phim
 - 3 kịch bản phim ngắn tự sáng tác: *Người giữ đèn*, *Giọng của mẹ*, *Ca đêm cuối cùng*
 - 3 phim hoạt hình ngắn dựng từ 3 kịch bản (thư mục `videos/`)
+- 4 phim hoạt hình cho trẻ 4 đến 15 tuổi về Robot Bin: an toàn trên mạng, AI có thể sai, nghỉ màn hình, lời nói tử tế
 - Lộ trình xem gợi ý
 
 ## Cách xem
@@ -20,4 +21,10 @@ Video được vẽ bằng Python (Pillow) và ghép bằng ffmpeg:
 
 ```
 python3 tools/films.py videos 1 2 3
+```
+
+Phim cho bé:
+
+```
+cd tools && python3 kids_films.py ../videos 1 2 3 4
 ```
