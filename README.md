@@ -15,6 +15,7 @@ Trang web một trang về phim trí tuệ nhân tạo (AI), viết bằng HTML 
 - 3 phim về ý nghĩa cuộc sống: Hạt mầm, Chiếc đồng hồ của ông, Ngọn nến
 - 6 phim bài học mỗi ngày: Bin nhặt rác, Giọt nước và bóng đèn, Qua đường an toàn, Đôi tay sạch, Bin du hành vũ trụ, Lời cảm ơn
 - 6 phim về xe đồ chơi: xe cứu hỏa, máy xúc, xe buýt, tàu hỏa, xe cứu thương, máy bay
+- 6 phim xe công trường: xe ben, xe lu, cần cẩu, xe trộn bê tông, xe ủi, cả đội cùng xây nhà
 - Lộ trình xem gợi ý
 
 ## Cách xem
@@ -64,4 +65,10 @@ Phim xe đồ chơi:
 
 ```
 cd tools && python3 toys.py ../videos 1 2 3 4 5 6
+```
+
+Phim xe công trường:
+
+```
+cd tools && python3 construct.py ../videos 1 2 3 4 5 6
 ```
