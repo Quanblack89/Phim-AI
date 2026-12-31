@@ -13,6 +13,25 @@ def mat(name, col, rough=0.5, emit=0.0):
     b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = rough
     if emit: b.inputs["Emission Color"].default_value = (*col, 1); b.inputs["Emission Strength"].default_value = emit
     return m
+
+def furmat(name, col, rough=0.6):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt_ = m.node_tree; b = nt_.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*col, 1); b.inputs["Roughness"].default_value = rough
+    try: b.inputs["Sheen Weight"].default_value = 0.6; b.inputs["Sheen Tint"].default_value = (1, 1, 1, 1)
+    except Exception: pass
+    nz = nt_.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 180; nz.inputs["Detail"].default_value = 6
+    bp = nt_.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.12; bp.inputs["Distance"].default_value = 0.02
+    nt_.links.new(nz.outputs["Fac"], bp.inputs["Height"]); nt_.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+def groundmat(name, c1, c2, scale=6.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt_ = m.node_tree; b = nt_.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.9
+    nz = nt_.nodes.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = scale; nz.inputs["Detail"].default_value = 8
+    ramp = nt_.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].color = (*c1, 1); ramp.color_ramp.elements[1].color = (*c2, 1)
+    nt_.links.new(nz.outputs["Fac"], ramp.inputs["Fac"]); nt_.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    nz2 = nt_.nodes.new("ShaderNodeTexNoise"); nz2.inputs["Scale"].default_value = 300; bp = nt_.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.3
+    nt_.links.new(nz2.outputs["Fac"], bp.inputs["Height"]); nt_.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
 def fin(o, m, parent=None, smooth=True):
     if m: o.data.materials.append(m)
     if smooth:
@@ -35,10 +54,10 @@ def empty(name, loc=(0, 0, 0), parent=None):
     return o
 
 COL = {"cat": (0.95, 0.5, 0.15), "dog": (0.62, 0.38, 0.2), "rabbit": (0.97, 0.88, 0.9), "bear": (0.5, 0.3, 0.16), "pig": (1.0, 0.6, 0.65), "duck": (1.0, 0.8, 0.15)}
-WHITE = mat("white", (1, 1, 1), 0.15); BLACK = mat("black", (0.01, 0.01, 0.01), 0.1); PINK = mat("pink", (1, 0.45, 0.55), 0.4); MOUTH = mat("mouth", (0.35, 0.05, 0.08), 0.5)
+WHITE = mat("white", (1, 1, 1), 0.08); BLACK = mat("black", (0.005, 0.005, 0.01), 0.03); PINK = mat("pink", (1, 0.45, 0.55), 0.4); MOUTH = mat("mouth", (0.35, 0.05, 0.08), 0.5)
 def character(kind, name):
     root = empty(name); body = empty(name + "_body", parent=root)
-    c = COL[kind]; M = mat(name + "_fur", c, 0.55); L = mat(name + "_light", tuple(min(1, v * 0.4 + 0.6) for v in c), 0.6)
+    c = COL[kind]; M = furmat(name + "_fur", c, 0.6); L = furmat(name + "_light", tuple(min(1, v * 0.4 + 0.6) for v in c), 0.65)
     sph((0, 0, 0.62), 0.55, M, (1, 0.9, 1.08), body); sph((0, -0.3, 0.58), 0.36, L, (1, 0.55, 1.05), body)
     feet_m = mat(name + "_feet", (1, 0.5, 0.1)) if kind == "duck" else L
     for s in (-1, 1): sph((s * 0.28, -0.1, 0.1), 0.18, feet_m, (1, 1.3, 0.6), body)
@@ -86,7 +105,7 @@ def pine(x, y, s, m):
 SKY = (0.45, 0.72, 1.0)
 if SET in ("garden", "night"):
     gcol = (0.16, 0.45, 0.1)
-    bpy.ops.mesh.primitive_plane_add(size=80); fin(bpy.context.object, mat("ground", gcol, 0.9), smooth=False)
+    bpy.ops.mesh.primitive_plane_add(size=80); fin(bpy.context.object, groundmat("ground", (0.10, 0.33, 0.06), (0.22, 0.52, 0.12)), smooth=False)
     for x, y, r in ((-14, 22, 9), (2, 26, 11), (16, 20, 8), (-28, 30, 12), (30, 30, 12)): sph((x, y, -r * 0.55), r, mat("hill%d" % x, (0.2, 0.5, 0.16), 0.9), (1.4, 1, 1))
     lm = mat("leaf", (0.1, 0.4, 0.1), 0.7)
     tree(3.4, 2.4, 1.0, lm); tree(-4.5, 4.5, 1.2, lm); tree(6.5, 6, 1.3, lm); tree(-8, 8, 1.4, lm)
@@ -102,7 +121,7 @@ if SET in ("garden", "night"):
         for dx, dy, dz, r in ((0, 0, 0.35, 0.55), (-0.45, 0.1, 0.3, 0.42), (0.45, 0.05, 0.3, 0.45), (0, 0.2, 0.7, 0.4)): sph((bx + dx, by + dy, dz), r, bm)
 elif SET == "beach":
     SKY = (0.4, 0.75, 1.0)
-    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, -10, 0)); fin(bpy.context.object, mat("sand", (0.85, 0.66, 0.4), 0.9), smooth=False)
+    bpy.ops.mesh.primitive_plane_add(size=80, location=(0, -10, 0)); fin(bpy.context.object, groundmat("sand", (0.78, 0.6, 0.36), (0.9, 0.74, 0.5), 10), smooth=False)
     bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 130, 0.02)); SEA = fin(bpy.context.object, mat("sea", (0.05, 0.4, 0.75), 0.15), smooth=False)
     foam = mat("foam", (1, 1, 1), 0.3)
     WAVES = [cube((0, 30.2 + k * 0.01, 0.03), (40, 0.2, 0.02), foam) for k in range(1)]
@@ -112,7 +131,7 @@ elif SET == "beach":
     for k in range(14): sph((random.uniform(-8, 8), random.uniform(-2, 6), 0.03), random.uniform(0.05, 0.12), mat("shell%d" % k, random.choice([(1, 0.8, 0.8), (1, 1, 0.9), (0.9, 0.7, 0.5)]), 0.4), (1, 1, 0.4), seg=12)
 elif SET == "snow":
     SKY = (0.7, 0.82, 0.95)
-    bpy.ops.mesh.primitive_plane_add(size=80); fin(bpy.context.object, mat("snow", (0.86, 0.9, 0.97), 0.6), smooth=False)
+    bpy.ops.mesh.primitive_plane_add(size=80); fin(bpy.context.object, groundmat("snow", (0.8, 0.85, 0.94), (0.93, 0.95, 1.0), 4), smooth=False)
     for x, y, r in ((-14, 22, 9), (2, 26, 11), (16, 20, 8)): sph((x, y, -r * 0.55), r, mat("shill%d" % x, (0.9, 0.93, 1.0), 0.7), (1.4, 1, 1))
     pm = mat("pine", (0.08, 0.32, 0.15), 0.8)
     for x, y, s in ((-4.5, 3, 1.3), (4.5, 3.5, 1.5), (-7, 7, 1.8), (7.5, 8, 2.0), (0.5, 9, 1.6)): pine(x, y, s, pm)
@@ -172,17 +191,17 @@ for k in range(3): FX["zz"].append(sph(HIDE, 0.07, mat("zz%d" % k, (0.6, 0.6, 1)
 H = character(PLAN["H"], "hero"); F = character(PLAN["F"], "friend")
 
 # ---------------- light / world / render ----------------
-bpy.ops.object.light_add(type='SUN', location=(4, -4, 8)); SUN = bpy.context.object; SUN.data.energy = 0.25 if night else (1.5 if SET in ('beach', 'snow') else 2.3); SUN.rotation_euler = (0.75, 0.25, 0.7); SUN.data.angle = 0.08
+bpy.ops.object.light_add(type='SUN', location=(4, -4, 8)); SUN = bpy.context.object; SUN.data.energy = 0.25 if night else (1.5 if SET in ('beach', 'snow') else 2.3); SUN.rotation_euler = (0.75, 0.25, 0.7); SUN.data.angle = 0.2
 if night: SUN.data.color = (0.6, 0.7, 1.0)
 bpy.ops.object.light_add(type='AREA', location=(-3, -5, 4)); FILL = bpy.context.object; FILL.data.energy = 60 if night else (70 if SET in ('beach', 'snow') else 120); FILL.data.size = 6; FILL.rotation_euler = (1.0, 0, -0.5)
 if night: FILL.data.color = (0.7, 0.75, 1.0)
-bpy.ops.object.camera_add(location=(0, -7, 2)); cam = bpy.context.object; sc.camera = cam; cam.data.lens = 40
-tgt = empty("target", (0, 0, 1.1)); con = cam.constraints.new("TRACK_TO"); con.target = tgt; con.track_axis = "TRACK_NEGATIVE_Z"; con.up_axis = "UP_Y"
+bpy.ops.object.camera_add(location=(0, -7, 2)); cam = bpy.context.object; sc.camera = cam; cam.data.lens = 45; cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 1.4
+tgt = empty("target", (0, 0, 1.1)); con = cam.constraints.new("TRACK_TO"); con.target = tgt; con.track_axis = "TRACK_NEGATIVE_Z"; con.up_axis = "UP_Y"; cam.data.dof.focus_object = tgt
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; nt = w.node_tree; bgn = nt.nodes["Background"]
 bgn.inputs[0].default_value = ((0.02, 0.03, 0.09, 1) if night else (*SKY, 1)); bgn.inputs[1].default_value = 1.0
 sc.render.engine = 'BLENDER_EEVEE'; ee = sc.eevee
-ee.taa_render_samples = PLAN.get("samples", 8); ee.use_gtao = True; ee.gtao_distance = 0.6; ee.use_bloom = True; ee.bloom_intensity = 0.05 if not night else 0.12; ee.use_soft_shadows = True; ee.shadow_cascade_size = '1024'
-sc.view_settings.view_transform = 'Standard'
+ee.taa_render_samples = PLAN.get("samples", 12); ee.use_gtao = True; ee.gtao_distance = 0.6; ee.use_bloom = True; ee.bloom_intensity = 0.05 if not night else 0.12; ee.use_soft_shadows = True; ee.shadow_cascade_size = '1024'
+sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'Medium High Contrast'; sc.view_settings.exposure = -0.1
 sc.render.resolution_x, sc.render.resolution_y = PLAN["w"], PLAN["h"]
 sc.render.image_settings.file_format = 'JPEG'; sc.render.image_settings.quality = 92; sc.render.filepath = OUT + "/f_"
 
