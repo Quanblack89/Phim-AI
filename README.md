@@ -11,6 +11,7 @@ Trang web một trang về phim trí tuệ nhân tạo (AI), viết bằng HTML 
 - 3 kịch bản phim ngắn tự sáng tác: *Người giữ đèn*, *Giọng của mẹ*, *Ca đêm cuối cùng*
 - 3 phim hoạt hình ngắn dựng từ 3 kịch bản (thư mục `videos/`)
 - 4 phim hoạt hình cho trẻ 4 đến 15 tuổi về Robot Bin: an toàn trên mạng, AI có thể sai, nghỉ màn hình, lời nói tử tế
+- 3 phim hoạt hình hài về Robot Bin: Bin nấu ăn, Bin học nhảy, Bin chơi trốn tìm
 - Lộ trình xem gợi ý
 
 ## Cách xem
@@ -36,4 +37,10 @@ Tải giọng tại bản phát hành tts-models của sherpa-onnx trên GitHub 
 ```
 pip install piper-tts
 cd tools && python3 voiced.py ../videos k1 k2 k3 k4 s1 s2 s3
+```
+
+Phim hài:
+
+```
+cd tools && python3 funny.py ../videos 1 2 3
 ```

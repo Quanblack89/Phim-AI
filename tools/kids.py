@@ -204,11 +204,11 @@ def lesson_card(points, c1, c2):
         return img
     return draw
 
-def music(path, dur, seed):
+def music(path, dur, seed, beat=0.42):
     sr = 22050; n = int(sr * dur); out = np.zeros(n)
     rng = random.Random(seed)
     scale = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3]
-    beat = 0.42; i = 0; t = 0.0; idx = 3
+    i = 0; t = 0.0; idx = 3
     while t < dur:
         idx = max(0, min(len(scale) - 1, idx + rng.choice([-2, -1, 1, 1, 2, 0])))
         f = scale[idx]; L = int(sr * beat * rng.choice([1, 1, 2])); s0 = int(t * sr)
