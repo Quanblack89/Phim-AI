@@ -5,12 +5,12 @@ import numpy as np
 SR = 22050
 CACHE = "/home/user/render/vcache"; os.makedirs(CACHE, exist_ok=True)
 
-NARRATOR = (1.0, 1.28)
+NARRATOR = (1.05, 1.25)
 # (pitch factor, slowness) on the gentle female Piper voice vi_VN-vais1000-medium
 VOICES = {
-    "Bin": (1.12, 1.0), "An": (1.22, 1.0), "Mẹ": (1.03, 1.05), "Bố": (0.64, 1.0), "Cô giáo": (0.98, 1.05),
+    "Bin": (1.12, 1.0), "An": (1.22, 1.0), "Mẹ": (1.07, 1.08), "Bố": (0.64, 1.0), "Cô giáo": (1.03, 1.08),
     "Người lạ": (0.66, 0.95), "Mai": (1.26, 1.0), "Minh": (1.18, 1.0),
-    "LUMEN": (0.82, 1.05), "Trung tâm": (0.72, 0.95), "Ông Tư": (0.6, 1.1), "“Mẹ”": (1.03, 1.1), "Linh": (1.06, 1.0),
+    "LUMEN": (0.82, 1.05), "Trung tâm": (0.72, 0.95), "Ông Tư": (0.6, 1.1), "“Mẹ”": (1.07, 1.12), "Linh": (1.1, 1.02),
     "Bà Nga": (0.92, 1.15), "BOM": (1.1, 0.95), "Khoa": (0.64, 1.0), "Sinh viên": (1.08, 0.95),
     "Phiên bản mới": (1.0, 0.95), "Thông báo": (1.0, 1.0),
 }
@@ -28,13 +28,24 @@ def speakable(s):
 def synth(text, voice):
     import ptts
     k, slow = voice
-    key = hashlib.md5(f"piper|{k}|{slow}|{text}".encode()).hexdigest()
+    key = hashlib.md5(f"piper2|{k}|{slow}|{text}".encode()).hexdigest()
     path = f"{CACHE}/{key}.wav"
     if not os.path.exists(path):
-        a, sr = ptts.say(speakable(text), "vais1000-medium", length=slow * 1.15, noise=0.55, noise_w=0.7)
+        parts = re.findall(r"[^,.!?;:]+[,.!?;:]*", speakable(text))
+        pieces = []
+        for ptxt in parts:
+            ptxt = ptxt.strip()
+            if not re.search(r"\w", ptxt): continue
+            a, sr = ptts.say(ptxt, "vais1000-medium", length=slow * 1.22, noise=0.42, noise_w=0.6)
+            nz = np.where(np.abs(a) > 0.01)[0]
+            if len(nz): a = a[max(0, nz[0] - 150): nz[-1] + 300]
+            pieces.append(a)
+            gap = 0.32 if ptxt.endswith((",", ";", ":")) else (0.65 if ptxt.endswith((".", "!", "?")) else 0.2)
+            pieces.append(np.zeros(int(sr * gap), np.float32))
+        a = np.concatenate(pieces[:-1]) if len(pieces) > 1 else pieces[0]
         raw = path + ".raw.wav"; write_wav(raw, (np.clip(a, -1, 1) * 32767).astype(np.int16))
         flt = f"asetrate={SR * k:.0f},aresample={SR},atempo={1 / k:.4f}" if abs(k - 1) > 1e-3 else "anull"
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", flt + ",highpass=f=70", "-ar", str(SR), "-ac", "1", path], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", flt + ",highpass=f=80,equalizer=f=3500:t=q:w=1.2:g=-3,equalizer=f=250:t=q:w=1:g=2", "-ar", str(SR), "-ac", "1", path], check=True)
         os.remove(raw)
     with wave.open(path) as w:
         a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
