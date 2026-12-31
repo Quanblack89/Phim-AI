@@ -28,3 +28,10 @@ Phim cho bé:
 ```
 cd tools && python3 kids_films.py ../videos 1 2 3 4
 ```
+
+## Lồng tiếng
+Giọng đọc tiếng Việt tạo bằng espeak-ng (chạy offline), mỗi nhân vật một giọng:
+
+```
+cd tools && python3 voiced.py ../videos k1 k2 k3 k4 s1 s2 s3
+```
