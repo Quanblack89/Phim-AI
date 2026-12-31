@@ -5,16 +5,14 @@ import numpy as np
 SR = 22050
 CACHE = "/home/user/render/vcache"; os.makedirs(CACHE, exist_ok=True)
 
-NARRATOR = ("vi+m3", 42, 140)
+NARRATOR = (1.0, 1.28)
+# (pitch factor, slowness) on the gentle female Piper voice vi_VN-vais1000-medium
 VOICES = {
-    # kids films
-    "Bin": ("vi", 72, 160), "An": ("vi+f3", 78, 150), "Mẹ": ("vi+f2", 58, 140), "Bố": ("vi+m2", 35, 140),
-    "Cô giáo": ("vi+f4", 52, 138), "Người lạ": ("vi+m1", 28, 135), "Mai": ("vi+f5", 82, 150), "Minh": ("vi+m4", 70, 155),
-    # short films
-    "LUMEN": ("vi", 38, 135), "Trung tâm": ("vi+m6", 30, 150), "Ông Tư": ("vi+m7", 22, 130),
-    "“Mẹ”": ("vi+f2", 55, 135), "Linh": ("vi+f3", 66, 145), "Bà Nga": ("vi+f4", 38, 128),
-    "BOM": ("vi", 70, 165), "Khoa": ("vi+m2", 32, 140), "Sinh viên": ("vi+m4", 62, 175),
-    "Phiên bản mới": ("vi+f1", 50, 150), "Thông báo": ("vi+f1", 45, 150),
+    "Bin": (1.12, 1.0), "An": (1.22, 1.0), "Mẹ": (1.03, 1.05), "Bố": (0.64, 1.0), "Cô giáo": (0.98, 1.05),
+    "Người lạ": (0.66, 0.95), "Mai": (1.26, 1.0), "Minh": (1.18, 1.0),
+    "LUMEN": (0.82, 1.05), "Trung tâm": (0.72, 0.95), "Ông Tư": (0.6, 1.1), "“Mẹ”": (1.03, 1.1), "Linh": (1.06, 1.0),
+    "Bà Nga": (0.92, 1.15), "BOM": (1.1, 0.95), "Khoa": (0.64, 1.0), "Sinh viên": (1.08, 0.95),
+    "Phiên bản mới": (1.0, 0.95), "Thông báo": (1.0, 1.0),
 }
 
 def split_speaker(text):
@@ -24,21 +22,24 @@ def split_speaker(text):
     return None, text
 
 def speakable(s):
-    s = s.replace("A.I.", "AI").replace("AI", "ây ai").replace("“", "").replace("”", "").replace("...", ", ")
+    s = s.replace("A.I.", "AI").replace("AI", "ây ai").replace("%", " phần trăm").replace("“", "").replace("”", "").replace("...", ", ")
     return s
 
 def synth(text, voice):
-    v, p, sp = voice
-    key = hashlib.md5(f"{v}|{p}|{sp}|{text}".encode()).hexdigest()
+    import ptts
+    k, slow = voice
+    key = hashlib.md5(f"piper|{k}|{slow}|{text}".encode()).hexdigest()
     path = f"{CACHE}/{key}.wav"
     if not os.path.exists(path):
-        subprocess.run(["espeak-ng", "-v", v, "-p", str(p), "-s", str(sp), "-g", "4", "-w", path, speakable(text)], check=True)
+        a, sr = ptts.say(speakable(text), "vais1000-medium", length=slow * 1.15, noise=0.55, noise_w=0.7)
+        raw = path + ".raw.wav"; write_wav(raw, (np.clip(a, -1, 1) * 32767).astype(np.int16))
+        flt = f"asetrate={SR * k:.0f},aresample={SR},atempo={1 / k:.4f}" if abs(k - 1) > 1e-3 else "anull"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", flt + ",highpass=f=70", "-ar", str(SR), "-ac", "1", path], check=True)
+        os.remove(raw)
     with wave.open(path) as w:
-        assert w.getframerate() == SR
         a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
-    # trim silence
     nz = np.where(np.abs(a) > 0.01)[0]
-    if len(nz): a = a[max(0, nz[0] - 200): nz[-1] + 400]
+    if len(nz): a = a[max(0, nz[0] - 200): nz[-1] + 600]
     return a
 
 def plan(scenes, title_lines=None, extra=None):

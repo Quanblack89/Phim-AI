@@ -30,8 +30,10 @@ cd tools && python3 kids_films.py ../videos 1 2 3 4
 ```
 
 ## Lồng tiếng
-Giọng đọc tiếng Việt tạo bằng espeak-ng (chạy offline), mỗi nhân vật một giọng:
+Giọng đọc tiếng Việt tạo bằng Piper (giọng vi_VN-vais1000-medium, chạy offline). Mỗi nhân vật được đổi cao độ riêng từ cùng một giọng nữ.
+Tải giọng tại bản phát hành tts-models của sherpa-onnx trên GitHub (vits-piper-vi_VN-vais1000-medium), giải nén vào thư mục được khai báo ở `tools/ptts.py`, rồi chạy:
 
 ```
+pip install piper-tts
 cd tools && python3 voiced.py ../videos k1 k2 k3 k4 s1 s2 s3
 ```
