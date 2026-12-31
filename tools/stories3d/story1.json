@@ -1,0 +1,9 @@
+{"slug": "3d-001-meo-muop-va-qua-bong-bay-do", "title": "{Hn} và quả bóng bay đỏ", "sub": "Phim hoạt hình 3D · Phim số 1",
+ "lesson": "Cùng nhau thì việc gì cũng dễ hơn.", "Hkey": "cat", "Fkey": "dog", "H3d": "cat", "F3d": "dog", "c1": [240, 150, 60], "c2": [255, 205, 120],
+ "scenes": [
+  {"type": "intro", "dur": 9, "narr": "Một buổi sáng đẹp trời, {Hn} ra vườn chơi.", "line": "{h}: Hôm nay trời đẹp quá!"},
+  {"type": "balloon", "dur": 9, "narr": "Bỗng có một quả bóng bay đỏ lơ lửng bay tới.", "line": "{h}: Bóng ơi, xuống đây chơi với tớ!"},
+  {"type": "jump", "dur": 10, "narr": "{h} nhảy lên thật cao, nhưng quả bóng bay lên cao hơn.", "line": "{h}: Ối, rơi vào bụi cây rồi!"},
+  {"type": "friend", "dur": 9, "narr": "Quả bóng mắc vào cành cây. {Fn} đi ngang qua.", "line": "{f}: Để tớ giúp cậu!"},
+  {"type": "team", "dur": 10, "narr": "{f} đứng thật vững. {h} trèo lên lưng bạn và nắm được sợi dây.", "line": "{h}: Lấy được rồi!"},
+  {"type": "end", "dur": 9, "narr": "Hai bạn cùng chơi với quả bóng cả buổi sáng.", "line": "{f}: Cùng nhau thì việc gì cũng dễ!"}]}
