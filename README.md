@@ -88,3 +88,6 @@ Dựng lại: `python3 tools/bricks.py videos intro car train ship plane rocket`
 ## Phim hài về các bạn động vật (6 phim)
 Mèo Mướp, Chó Lu, Khỉ Tít, Voi Bông, Cánh cụt Pin, Ếch Ộp: nhân vật tự sáng tạo, có lồng tiếng.
 Dựng lại: `python3 tools/animals.py videos 1 2 3 4 5 6`
+
+## 100 phim hài ngắn
+10 bạn động vật tự sáng tạo x 10 tình huống hài. Dựng lại một phim: `python3 tools/funny100.py videos SỐ_PHIM` (xem danh sách: `python3 tools/funny100.py list`).
