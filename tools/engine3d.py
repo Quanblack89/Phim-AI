@@ -54,7 +54,7 @@ def empty(name, loc=(0, 0, 0), parent=None):
     if parent: o.parent = parent
     return o
 
-COL = {"cat": (0.95, 0.5, 0.15), "dog": (0.62, 0.38, 0.2), "rabbit": (0.97, 0.88, 0.9), "bear": (0.5, 0.3, 0.16), "pig": (1.0, 0.6, 0.65), "duck": (1.0, 0.8, 0.15)}
+COL = {"cat": (0.95, 0.5, 0.15), "dog": (0.62, 0.38, 0.2), "rabbit": (0.97, 0.88, 0.9), "bear": (0.36, 0.2, 0.1), "pig": (1.0, 0.6, 0.65), "duck": (1.0, 0.8, 0.15)}
 WHITE = mat("white", (1, 1, 1), 0.08); BLACK = mat("black", (0.005, 0.005, 0.01), 0.03); PINK = mat("pink", (1, 0.45, 0.55), 0.4); MOUTH = mat("mouth", (0.35, 0.05, 0.08), 0.5)
 def character(kind, name):
     root = empty(name); body = empty(name + "_body", parent=root)
