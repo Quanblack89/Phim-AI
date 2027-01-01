@@ -23,7 +23,7 @@ if cmd == "plan":
     def who(txt):
         if not txt or ":" not in txt: return None
         n = txt.split(":")[0]; return "H" if n == h else ("F" if n == f else None)
-    plan = dict(fps=FPS, w=W, h=H, samples=st.get("samples", 12), H=st["H3d"], F=st["F3d"], set=st.get("set", "garden"), lanterns=st.get("lanterns", False), night=st.get("night", False),
+    plan = dict(fps=FPS, w=W, h=H, samples=st.get("samples", 6), H=st["H3d"], F=st["F3d"], set=st.get("set", "garden"), lanterns=st.get("lanterns", False), night=st.get("night", False),
                 scenes=[dict(type=s["type"], o=s.get("o", {}), dur=p[0], segs=[(sg[0], sg[1], who(sg[4])) for sg in p[3]]) for s, p in zip(st["scenes"], planned[1:-1])])
     json.dump(plan, open(f"{out}/plan.json", "w"))
     print("intro", planned[0][0], "outro", planned[-1][0], "3d frames", int(sum(s["dur"] for s in plan["scenes"]) * FPS))
