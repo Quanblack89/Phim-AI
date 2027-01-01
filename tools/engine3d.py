@@ -217,10 +217,11 @@ def pose(C, t, loc, bounce=0.0, talk=False, mood="happy", wave=0.0, look=(0, 0),
     b = abs(math.sin(t * 6)) * bounce
     C["body"].location = (0, 0, b); C["body"].scale = (1 / math.sqrt(squash), 1 / math.sqrt(squash), squash)
     C["head"].rotation_euler = (look[1] + 0.05 * math.sin(t * 1.7) - (0.25 if mood == "sad" else 0), 0.08 * math.sin(t * 1.3), look[0])
-    blink = 0.1 if (t % 3.1) < 0.12 or mood in ("joy", "sleep") else 1.0
+    if mood == "laugh": b += 0.05 * abs(math.sin(t * 16)); C["body"].location = (0, 0, b)
+    blink = 0.1 if (t % 3.1) < 0.12 or mood in ("joy", "sleep", "laugh") else 1.0
     if mood == "dizzy": blink = 0.5
     C["eyes"].scale = (1, 1, blink)
-    C["mouth"].scale = (1.2, 0.4, 0.35 + (0.5 * abs(math.sin(t * 14)) if talk else (0.3 if mood == "joy" else (0.05 if mood == "sad" else 0.0))))
+    C["mouth"].scale = (1.2, 0.4, 0.35 + (0.5 * abs(math.sin(t * 14)) if talk else (0.3 if mood == "joy" else (0.45 + 0.2 * abs(math.sin(t * 16)) if mood == "laugh" else (0.55 if mood == "shock" else (0.05 if mood == "sad" else 0.0))))))
     C["tail"].rotation_euler = (0.2, 0, (0.15 if mood == "sad" else 0.6) * math.sin(t * 4))
     for s, p in C["paws"].items():
         if (s == 1 or both) and wave > 0: p.location = (s * 0.55, -0.15, 0.75 + 0.55 * wave); p.rotation_euler = (0, 0.4 * math.sin(t * 10) * wave, 0)
