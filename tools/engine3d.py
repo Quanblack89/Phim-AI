@@ -1,8 +1,9 @@
 """Blender 3D film engine: sets, props, characters and scene types driven by a JSON plan.
 Run: blender -b --python engine3d.py -- plan.json outdir [start end]"""
-import bpy, sys, json, math, random
+import bpy, sys, json, math, random, os
 argv = sys.argv[sys.argv.index("--") + 1:]
 PLAN = json.load(open(argv[0])); OUT = argv[1]
+COLS = json.load(open(OUT + "/colors.json")) if os.path.exists(OUT + "/colors.json") else {}
 FPS = PLAN["fps"]; SCN = PLAN["scenes"]; SET = PLAN.get("set", "garden")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.fps = FPS
@@ -148,15 +149,15 @@ if night:
 P = {}
 def prop_root(name): e = empty("prop_" + name, HIDE); P[name] = e; return e
 e = prop_root("balloon"); sph((0, 0, 0), 0.35, mat("balloon", (0.9, 0.08, 0.12), 0.15), (1, 1, 1.18), e); cone((0, 0, -0.43), 0.06, 0.08, mat("knot", (0.7, 0.05, 0.08)), parent=e); cyl((0, 0, -1.05), 0.008, 1.2, BLACK, parent=e)
-e = prop_root("ball"); sph((0, 0, 0.25), 0.25, mat("ballw", (1, 1, 1), 0.3), parent=e); torus((0, 0, 0.25), 0.25, 0.04, mat("ballr", (0.9, 0.1, 0.1), 0.3), parent=e); torus((0, 0, 0.25), 0.25, 0.04, mat("ballb", (0.1, 0.3, 0.9), 0.3), (1.5708, 0, 0), e)
+e = prop_root("ball"); sph((0, 0, 0.25), 0.25, mat("ballw", tuple(COLS.get("ball", (1, 1, 1))), 0.3), parent=e); torus((0, 0, 0.25), 0.25, 0.04, mat("ballr", (0.9, 0.1, 0.1), 0.3), parent=e); torus((0, 0, 0.25), 0.25, 0.04, mat("ballb", (0.1, 0.3, 0.9), 0.3), (1.5708, 0, 0), e)
 e = prop_root("cake"); cyl((0, 0, 0.2), 0.4, 0.4, mat("cakeb", (0.98, 0.9, 0.75), 0.6), parent=e); cyl((0, 0, 0.42), 0.41, 0.06, mat("cakei", (1, 0.55, 0.7), 0.4), parent=e)
 for k in range(3): cyl((0.15 * (k - 1), 0, 0.6), 0.025, 0.3, mat("candle", (0.5, 0.8, 1), 0.5), parent=e); sph((0.15 * (k - 1), 0, 0.8), 0.04, mat("flame", (1, 0.7, 0.2), 0.5, emit=8), (1, 1, 1.6), e, 10)
 sph((0, 0, 0.48), 0.06, mat("cherry", (0.9, 0.05, 0.1), 0.2), parent=e)
 e = prop_root("gift"); cube((0, 0, 0.25), (0.5, 0.5, 0.5), mat("giftb", (0.2, 0.55, 0.95), 0.4), e); cube((0, 0, 0.25), (0.1, 0.52, 0.52), mat("ribbon", (1, 0.85, 0.2), 0.3), e); cube((0, 0, 0.25), (0.52, 0.1, 0.52), mat("ribbon2", (1, 0.85, 0.2), 0.3), e); torus((0, 0, 0.55), 0.1, 0.03, mat("bow", (1, 0.85, 0.2)), (0, 1.57, 0), e)
-e = prop_root("umbrella"); cone((0, 0, 0.0), 1.2, 0.45, mat("umb", (0.95, 0.2, 0.3), 0.4), parent=e, v=8); cyl((0, 0, -0.8), 0.03, 1.6, BLACK, parent=e)
+e = prop_root("umbrella"); cone((0, 0, 0.0), 1.2, 0.45, mat("umb", tuple(COLS.get("umbrella", (0.85, 0.04, 0.06))), 0.4), parent=e, v=8); cyl((0, 0, -0.8), 0.03, 1.6, BLACK, parent=e)
 e = prop_root("star"); bpy.ops.mesh.primitive_ico_sphere_add(radius=0.25, subdivisions=1); fin(bpy.context.object, mat("bigstar", (1, 0.85, 0.2), 0.3, emit=5), e, smooth=False)
 e = prop_root("flower"); cyl((0, 0, 0.3), 0.03, 0.6, mat("stem", (0.1, 0.5, 0.15)), parent=e)
-for a in range(6): sph((0.13 * math.cos(a), 0.13 * math.sin(a) * 0.3, 0.65 + 0.13 * math.sin(a)), 0.09, mat("petal", (1, 0.4, 0.6), 0.4), (1, 0.4, 1), e, 12)
+for a in range(6): sph((0.13 * math.cos(a), 0.13 * math.sin(a) * 0.3, 0.65 + 0.13 * math.sin(a)), 0.09, mat("petal", tuple(COLS.get("petal", (1, 0.4, 0.6))), 0.4), (1, 0.4, 1), e, 12)
 sph((0, -0.02, 0.65), 0.07, mat("fcenter", (1, 0.85, 0.2)), parent=e, seg=12)
 e = prop_root("pot"); cone((0, 0, 0.2), 0.3, 0.4, mat("potm", (0.75, 0.35, 0.18), 0.7), parent=e, r2=0.22); cyl((0, 0, 0.38), 0.22, 0.04, mat("soil", (0.3, 0.18, 0.08)), parent=e)
 e = prop_root("lantern")
