@@ -259,12 +259,12 @@ def update(scene, *_):
     mh, mf = o.get("mh", "happy"), o.get("mf", "happy")
     if k == "intro":
         pose(H, t, (-0.4, 0, 0), bounce=0.08, talk=th, wave=1.0 if u > 0.4 else 0, mood=mh); pose(F, t, OFF)
-        if pr: P[pr].location = (1.4, -0.3, 0)
+        if pr: P[pr].location = (1.4, -0.3, 0) if pr not in ("balloon", "star") else (0.2 + 0.08 * math.sin(t * 2), -0.1, 2.85)
         cam_to((2.5, -8, 2.6), (1.0, -6.2, 1.8), (0, 0, 1.4), (-0.4, 0, 1.2), u)
     elif k == "arrive":
         pose(H, t, (-0.9, 0, 0), talk=th, look=(-0.45, 0), mood=mh)
         x = 6 - 4.8 * ease(u * 1.6); pose(F, t, (x, -0.1, 0), bounce=0.12 if u < 0.6 else 0.03, talk=tf, look=(0.45, 0), mood=mf, wave=1.0 if u > 0.65 else 0)
-        if pr: p = paw_world(F); P[pr].location = (p[0] - 0.2, p[1] - 0.15, p[2] - 0.1)
+        if pr: p = paw_world(F); P[pr].location = (p[0] - 0.2, p[1] - 0.15, p[2] - 0.1) if pr != "balloon" else (p[0], p[1], p[2] + 1.6)
         cam_to((0.5, -8.2, 2.2), (0.3, -7.2, 1.9), (1.5, 0, 1.2), (0.1, 0, 1.2), u)
     elif k == "duo":
         pose(H, t, (-0.95, 0, 0), talk=th, mood=mh, look=(-0.3 if tf else -0.15, 0), wave=o.get("wave", 0))
