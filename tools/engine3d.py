@@ -301,7 +301,7 @@ def update(scene, *_):
             if o.get("to") == "snowman": P[pr].location = lerp(a, (0, 1.45, 1.58), v)
             if o.get("hat2"): P["hat"].location = lerp(paw_world(F, -1), (0, 1.6, 2.1), v)
             if o.get("to") == "H":
-                nk, hp = wear_pos(H); P[pr].location = lerp(paw_world(F, -1), nk, v)
+                nk, hp = wear_pos(H); P[pr].location = lerp(paw_world(F, -1), hp if pr == "hat" else nk, v)
                 if o.get("hat2"): P["hat"].location = lerp(paw_world(F, 1), hp, ease((u - 0.35) / 0.45))
         if v >= 1: fx_rise(FX["hearts"], (0, 0, 2.0), t)
         cam_to((0.8, -6.6, 1.9), (-0.3, -6.2, 1.8), (0, 0, 1.3), (0, 0, 1.35), u)
@@ -364,7 +364,8 @@ def update(scene, *_):
         if o.get("keep_" + key) and P[key].location.z < -1:
             P[key].location = (o.get("keep_x", 0), -0.4 if key != "snowman" else 1.6, 0); sz = o.get("keep_scale", 1.0); P[key].scale = (1, 1, sz)
     if o.get("wear"):
-        nk, hp = wear_pos(H); P["scarf"].location = nk; P["hat"].location = hp
+        nk, hp = wear_pos(H); P["hat"].location = hp
+        if o.get("wear") != "hat": P["scarf"].location = nk
     if o.get("dressed"): P["scarf"].location = (0, 1.45, 1.58); P["hat"].location = (0, 1.6, 2.1)
 
 bpy.app.handlers.frame_change_pre.append(update)
