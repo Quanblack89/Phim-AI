@@ -227,6 +227,10 @@ def pose(C, t, loc, bounce=0.0, talk=False, mood="happy", wave=0.0, look=(0, 0),
     for s, p in C["paws"].items():
         if (s == 1 or both) and wave > 0: p.location = (s * 0.55, -0.15, 0.75 + 0.55 * wave); p.rotation_euler = (0, 0.4 * math.sin(t * 10) * wave, 0)
         else: p.location = (s * 0.5, -0.15, 0.75); p.rotation_euler = (0, 0, 0)
+def wear_pos(C):
+    r = C["root"].location; b = C["body"].location.z
+    return (r.x, r.y - 0.02, r.z + b + WEAR[0]), (r.x, r.y, r.z + b + WEAR[1])
+WEAR = (1.02, 1.72)
 def paw_world(C, s=1):
     r = C["root"].location; b = C["body"].location; up = 0.55 if C["paws"][s].location.z > 0.9 else 0
     return (r.x + s * 0.55, r.y - 0.25, r.z + b.z + 0.75 + up)
@@ -296,6 +300,9 @@ def update(scene, *_):
             a = paw_world(H); b = (0.95 - 0.55, -0.25, 1.3); p = lerp(a, b, v); P[pr].location = (p[0], p[1], p[2] + math.sin(v * math.pi) * 0.5)
             if o.get("to") == "snowman": P[pr].location = lerp(a, (0, 1.45, 1.58), v)
             if o.get("hat2"): P["hat"].location = lerp(paw_world(F, -1), (0, 1.6, 2.1), v)
+            if o.get("to") == "H":
+                nk, hp = wear_pos(H); P[pr].location = lerp(paw_world(F, -1), nk, v)
+                if o.get("hat2"): P["hat"].location = lerp(paw_world(F, 1), hp, ease((u - 0.35) / 0.45))
         if v >= 1: fx_rise(FX["hearts"], (0, 0, 2.0), t)
         cam_to((0.8, -6.6, 1.9), (-0.3, -6.2, 1.8), (0, 0, 1.3), (0, 0, 1.35), u)
     elif k == "find":
@@ -356,6 +363,8 @@ def update(scene, *_):
     for key in ("castle", "snowman", "pot"):
         if o.get("keep_" + key) and P[key].location.z < -1:
             P[key].location = (o.get("keep_x", 0), -0.4 if key != "snowman" else 1.6, 0); sz = o.get("keep_scale", 1.0); P[key].scale = (1, 1, sz)
+    if o.get("wear"):
+        nk, hp = wear_pos(H); P["scarf"].location = nk; P["hat"].location = hp
     if o.get("dressed"): P["scarf"].location = (0, 1.45, 1.58); P["hat"].location = (0, 1.6, 2.1)
 
 bpy.app.handlers.frame_change_pre.append(update)
